@@ -31,7 +31,7 @@ async function entry(repo) {
 	// The latest release is never a draft or a pre-release.
 	const release = await get(`${API}/repos/${repo.full_name}/releases/latest`);
 	if (!release) return null;
-	const { tag_name: tag } = await release.json();
+	const { tag_name: tag, body, published_at: publishedAt } = await release.json();
 	const version = /^v?(\d+\.\d+\.\d+)$/.exec(tag)?.[1];
 	const manifestFile = version && (await get(`${RAW}/${repo.full_name}/${tag}/package.json`));
 	if (!manifestFile) return skip(repo, `release ${tag} has no usable version or package.json`);
@@ -52,6 +52,8 @@ async function entry(repo) {
 		content: readme ? (await readme.text()).trim() : "",
 		repository: repo.full_name,
 		version,
+		publishedAt,
+		notes: body ?? "",
 		mailflare: info.mailflare ?? null,
 		sdk: info.sdk ?? null,
 		// An empty list is how some manifests write "nothing".

@@ -12,6 +12,7 @@ Every public repository named `plugin-<id>` in this organization that has a publ
 | --- | --- |
 | `id`, `name`, `kind`, `description` | `package.json` of the latest release |
 | `version`, `mailflare`, `sdk`, `requires` | `package.json` of the latest release |
+| `publishedAt`, `notes` | the latest release |
 | `repository` | the repository |
 | `content` | `README.md` on the default branch |
 | `icon` | `icon.png` on the default branch, or the address in `package.json`; `null` when there is none |
