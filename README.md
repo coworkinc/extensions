@@ -1,6 +1,6 @@
 # Mailflare plugins
 
-`plugins.json` lists the Mailflare plugins. Mailflare reads it to check for updates.
+`extensions.json` lists the Mailflare plugins. Mailflare reads it to check for updates.
 
 It is written by a job, so do not edit it by hand. The job runs every hour, and on demand from the **Actions** tab.
 

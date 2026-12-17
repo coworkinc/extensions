@@ -26,8 +26,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: |
-          if git diff --quiet -- plugins.json; then exit 0; fi
+          if git diff --quiet -- extensions.json; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update plugin list" plugins.json
+          git commit -m "Update plugin list" extensions.json
           git push

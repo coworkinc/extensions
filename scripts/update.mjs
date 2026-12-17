@@ -1,4 +1,4 @@
-// Rebuilds plugins.json from the published releases of the organization's plugin repositories.
+// Rebuilds extensions.json from the published releases of the organization's plugin repositories.
 // Any failed read stops the run, so the file is never written with plugins missing.
 import { readFile, writeFile } from "node:fs/promises";
 
@@ -71,9 +71,9 @@ for (const repo of await repositories()) {
 	const found = await entry(repo);
 	if (found) plugins.push(found);
 }
-if (!plugins.length) throw new Error("No plugin found; plugins.json is left as it is");
+if (!plugins.length) throw new Error("No plugin found; extensions.json is left as it is");
 
-const target = new URL("../plugins.json", import.meta.url);
+const target = new URL("../extensions.json", import.meta.url);
 const text = `${JSON.stringify({ format: 1, plugins }, null, "\t")}\n`;
 if (text !== (await readFile(target, "utf8").catch(() => ""))) await writeFile(target, text);
 console.log(`${plugins.length} plugins`);
