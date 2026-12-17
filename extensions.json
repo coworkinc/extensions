@@ -308,6 +308,21 @@
 			"requires": {}
 		},
 		{
+			"id": "email-nightmail",
+			"name": "Nightmail",
+			"kind": "provider",
+			"description": "Send and receive email through Nightmail.dev.",
+			"icon": null,
+			"content": "# Nightmail\n\n[![Version](https://img.shields.io/github/v/release/owaiss0/coworkinc-email-nightmail)](https://github.com/owaiss0/coworkinc-email-nightmail/releases)\n\nSend and receive email on your domains through [Nightmail.dev](https://nightmail.dev/). A mail provider plugin for [Mailflare](https://github.com/coworkinc/mailflare).\n\n![Nightmail in Mailflare](screenshot.png)\n\n## Install\n\nUse a Mailflare build that includes the connector SDK extensions (`domains.provider` inline UI slot, `host.pluginStorage`, `sending.setup`/`presence`, `receiving.test`/`matchesMx`, and generic Deliverability feeds — see the companion core PR). Stock upstream `v0.6.1` does not include those SDK hooks yet.\n\n1. In your Mailflare's `mailflare.config.json`, add this line inside `plugins`:\n\n   ```json\n   \"owaiss0/coworkinc-email-nightmail\": \"0.1.0\"\n   ```\n\n2. Rebuild or redeploy Mailflare. The build downloads the plugin.\n3. In **Admin → Domains**, select **Nightmail** for sending or receiving and enter your Nightmail API key (`NIGHTMAIL_API_KEY`, or configure it in server environment variables).\n   - A **Full access** key lets Mailflare create the domain, configure DNS / `bounce.<domain>` `MAIL FROM`, enable receiving, configure both webhooks automatically, and publish apex MX.\n   - A **Sending only** key works for sending; add and verify the domain in Nightmail yourself.\n4. For receiving, set `APP_URL` to your public HTTPS Mailflare URL and click **Set up** in Receiving. For send-only domains with a full-access key, click **Set up** in Sending and connect bounce/complaint feedback in **Admin → Deliverability**.\n5. Check **Admin → System** for any missing setup checks.\n\n| Variable | What it is |\n| --- | --- |\n| `NIGHTMAIL_API_KEY` | Nightmail workspace API key (`nm_...`). Server env overrides UI-saved keys. |\n| `PLUGIN_ENCRYPTION_KEY` | Enables AES-GCM encryption for UI-saved API keys and managed webhook secrets (`MCP_ENCRYPTION_KEY` also accepted). |\n| `NIGHTMAIL_BASE_URL` | Optional. Defaults to `https://nightmail.dev` |\n| `NIGHTMAIL_SYSTEM_EMAIL_FROM` | Optional. System mail sender address (resets, invites) when sending via Nightmail |\n| `NIGHTMAIL_INBOUND_SECRET` / `NIGHTMAIL_EVENTS_SECRET` | Optional. Manual Standard Webhooks secrets (`whsec_...`) if not using Mailflare-managed webhooks (`/api/inbound/nightmail`, `/api/provider-events/nightmail`) |\n\n## Notes\n\n- **Manual DNS:** Domains without Cloudflare-managed DNS require publishing the DNS/MX records shown in Nightmail before clicking **Set up** / **Check connection**.\n- **Storage & encryption:** Keep object storage (`host.bucket`) and `PLUGIN_ENCRYPTION_KEY` consistent across redeploys so managed webhook signing secrets stay readable.\n- **Upstream `coworkinc/mailflare`:** Requires a Mailflare build with generic mail connectors (`\"domains.provider\"` inline UI slot, `host.pluginStorage`, `sending.setup`/`presence`, `receiving.test`/`matchesMx`, and generic deliverability feeds).\n\nIf `plugins` is empty in `mailflare.config.json`, every official plugin is built; add the official ones first so adding this line does not leave them out.",
+			"repository": "owaiss0/coworkinc-email-nightmail",
+			"version": "0.1.0",
+			"publishedAt": "2026-12-16T19:37:16Z",
+			"notes": "Initial Nightmail email provider plugin for Mailflare: outbound sending with attachments and custom MAIL FROM, inbound Standard Webhooks delivery, deliverability bounce/complaint suppression feed, encrypted UI credential storage, and automated test coverage.",
+			"mailflare": ">=0.6.1",
+			"sdk": "^1.0.0",
+			"requires": {}
+		},
+		{
 			"id": "email-notes",
 			"name": "Conversation notes",
 			"kind": "feature",
