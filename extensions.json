@@ -24,9 +24,9 @@
 			"icon": "https://raw.githubusercontent.com/coworkinc/plugin-app-calendar/main/icon.png",
 			"content": "# plugin-app-calendar\n\nCalendar: a [Mailflare](https://github.com/coworkinc/mailflare) plugin.\n\nList it in Mailflare's `mailflare.config.json`; the build downloads it:\n\n```json\n{ \"plugins\": { \"app-calendar\": \"1.0.0\" } }\n```\n\nTo work on it, clone this repository into `packages/plugin-app-calendar` of a Mailflare checkout (a folder with `.git` is never replaced). Tests run from Mailflare's folder with `npm test`.",
 			"repository": "coworkinc/plugin-app-calendar",
-			"version": "1.0.1",
-			"publishedAt": "2026-12-20T09:41:36Z",
-			"notes": "- Fixes a false conflict on Cloudflare D1 that rejected a free public booking and left a calendar event behind. Taken slots still return 409.\n- Adds regression coverage for bookings that also write to the CalDAV change log.\n\n[Mailflare discussion #605](https://github.com/coworkinc/mailflare/discussions/605) · [Discussion #590](https://github.com/coworkinc/mailflare/discussions/590)",
+			"version": "1.0.2",
+			"publishedAt": "2026-12-20T18:14:02Z",
+			"notes": "Calendar rejects invalid event date ranges and reports failed cancellation emails after an event is deleted. Events with malformed stored guest lists can be opened and rescheduled.",
 			"mailflare": ">=0.5.0",
 			"sdk": "^1.0.0",
 			"requires": {}
