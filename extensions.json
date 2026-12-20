@@ -9,9 +9,9 @@
 			"icon": "https://raw.githubusercontent.com/coworkinc/plugin-app-booking/main/icon.png",
 			"content": "# plugin-app-booking\n\nBooking: a [Mailflare](https://github.com/coworkinc/mailflare) plugin.\n\nList it in Mailflare's `mailflare.config.json`; the build downloads it:\n\n```json\n{ \"plugins\": { \"app-booking\": \"1.0.0\" } }\n```\n\nTo work on it, clone this repository into `packages/plugin-app-booking` of a Mailflare checkout (a folder with `.git` is never replaced). Tests run from Mailflare's folder with `npm test`.",
 			"repository": "coworkinc/plugin-app-booking",
-			"version": "1.0.0",
-			"publishedAt": "2026-12-14T04:04:58Z",
-			"notes": "First release from its own repository. Same code as in Mailflare.",
+			"version": "1.0.1",
+			"publishedAt": "2026-12-20T18:13:54Z",
+			"notes": "The Booking header only shows the public link once the booking username is available, so it no longer opens a broken `/c/` page while loading.",
 			"mailflare": ">=0.5.0",
 			"sdk": "^1.0.0",
 			"requires": {}
