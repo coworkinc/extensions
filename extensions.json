@@ -480,6 +480,20 @@
 			"notes": "Stores Mailflare's mail and files in AWS S3, Backblaze B2 or another S3-compatible service.",
 			"mailflare": ">=0.6.5",
 			"requires": {}
+		},
+		{
+			"id": "theme",
+			"name": "Theme colors",
+			"kind": "feature",
+			"description": "Each user picks the colors of the app.",
+			"icon": null,
+			"content": "# Theme plugin for Mailflare\n\n![](https://raw.githubusercontent.com/coworkinc/plugin-theme/v0.1.0/screenshots/panel.png)\n\nEach user picks the colors of the app under Settings -> Plugins -> Theme colors: a ready-made theme, or their own colors for light and for dark (main color, buttons, page background, panels, text, faded text, borders, delete, warning and success). Colors can be saved as named themes. Everything is kept in the browser, so it does not follow the user to another device.\n\nList it in Mailflare's `mailflare.config.json`; the build downloads it:\n\n```json\n{ \"plugins\": { \"theme\": \"0.1.0\" } }\n```\n\nIt needs a Mailflare with the `app.root` slot (plugin SDK 1.5.0).\n",
+			"repository": "coworkinc/plugin-theme",
+			"version": "0.1.0",
+			"publishedAt": "2026-12-31T03:02:53Z",
+			"notes": "# 0.1.0 — 2026-12-31\n\n## Added\n\n- First release: ready-made colors, custom colors for light and dark, saved themes.\n",
+			"mailflare": ">=0.7.4",
+			"sdk": "^1.5.0"
 		}
 	]
 }
